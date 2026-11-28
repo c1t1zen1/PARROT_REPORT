@@ -1,3 +1,5 @@
+[![CI](https://github.com/c1t1zen1/PARROT_REPORT/actions/workflows/ci.yml/badge.svg)](https://github.com/c1t1zen1/PARROT_REPORT/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/github/license/c1t1zen1/PARROT_REPORT)](LICENSE) [![Live](https://img.shields.io/website?url=https%3A%2F%2Fc1t1zen.com%2FPR%2F&label=live%20site)](https://c1t1zen.com/PR/)
+
 ![Parrot Report](https://c1t1zen.com/PR/PARROT_REPORT2_D.png)
 
 * [PARROT REPORT LIVE ONLINE](https://c1t1zen.com/PR/)
@@ -30,3 +32,7 @@ TO DO:
 * Dark Mode
 * ART Branch added with face mosiac and word cloud art experiments
 * Dark Mode
+
+## License
+
+[MIT](LICENSE)
