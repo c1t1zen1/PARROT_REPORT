@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    name: Syntax check (Python + Node ES modules)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Python
+        run: python -m py_compile PARROT_REPORT_DAILY.py CURRENT_CODE/*.py
+      - name: Node (.mjs)
+        run: for f in CURRENT_CODE/*.mjs; do node --check "$f"; done
+      - name: Summary
+        run: echo "✅ $(ls CURRENT_CODE/*.py PARROT_REPORT_DAILY.py | wc -l) Python files and $(ls CURRENT_CODE/*.mjs | wc -l) ES modules compile" >> "$GITHUB_STEP_SUMMARY"
